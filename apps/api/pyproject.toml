@@ -5,6 +5,7 @@ description = "FastAPI backend for the ChatGPT clone"
 requires-python = ">=3.14"
 dependencies = [
     "fastapi[standard]>=0.165.0",
+    "pydantic-ai-slim[openai]>=2.75.0",
     "pydantic-settings>=2.16.3",
 ]
 
