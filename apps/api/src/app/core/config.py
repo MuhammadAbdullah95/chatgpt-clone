@@ -5,7 +5,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
-from pydantic import AfterValidator, BeforeValidator
+from pydantic import AfterValidator, BeforeValidator, SecretStr
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 # apps/api/.env, no matter which folder the server is started from.
@@ -47,6 +47,11 @@ class Settings(BaseSettings):
     environment: Literal["development", "production"] = "production"
     # Exact browser origins allowed to call the API (the Next.js frontend).
     cors_origins: Origins = ["http://localhost:3000"]
+    # OpenAI settings. The key is empty by default so tests and CI run without it.
+    openai_api_key: SecretStr = SecretStr("")
+    openai_model: str = "gpt-5.2"
+    max_output_tokens: int = 1024
+    llm_timeout_seconds: float = 30
 
 
 @lru_cache
